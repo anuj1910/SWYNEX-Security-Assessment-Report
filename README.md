@@ -92,7 +92,7 @@ The assessment identified **1 Critical**, **3 High**, **4 Medium**, and **1 Low/
 * **Affected Component:** Unencrypted HTTP Traffic (`http://`)
 * **Risk:** Transmitting requests and authentication headers over plain HTTP exposes sensitive payloads in cleartext to any observer on the local network path.
 * **Evidence:** Wireshark `http` filter capturing plaintext request headers (credentials redacted/sanitized).
-  ![Wireshark HTTP Analysis](evidence/02_cleartext_http_auth.jpg)
+  ![Wireshark HTTP Analysis](evidence/02_cleartext_http_auth.png)
 * **Recommended Remediation:**
   * Enforce TLS/HTTPS across all web services and redirect Port 80 to Port 443.
   * Prohibit transmitting credentials or session tokens over unencrypted channels.
@@ -101,7 +101,7 @@ The assessment identified **1 Critical**, **3 High**, **4 Medium**, and **1 Low/
 * **Affected Component:** TCP Transport Layer (`tcp.flags.syn==1 && tcp.flags.ack==0`)
 * **Risk:** Concentrated bursts of TCP SYN packets without completed handshakes indicate potential reconnaissance or port scanning activity.
 * **Evidence:**
-  ![Wireshark SYN Pattern](evidence/03_syn_scan_pattern.jpg)
+  ![Wireshark SYN Pattern](evidence/03_syn_scan_pattern.png)
 * **Recommended Remediation:**
   * Configure IDS/IPS alerting and rate limiting for abnormal SYN rates or port sweeps.
   * Restrict exposed ports at the firewall level.
@@ -110,7 +110,7 @@ The assessment identified **1 Critical**, **3 High**, **4 Medium**, and **1 Low/
 * **Affected Component:** Lab Network Protocol Hierarchy
 * **Risk:** Unencrypted protocols increase visibility gaps and interception risk if left enabled in production environments.
 * **Evidence:**
-  ![Protocol Hierarchy](evidence/01_protocol_hierarchy.jpg)
+  ![Protocol Hierarchy](evidence/01_protocol_hierarchy.png)
 * **Recommended Remediation:**
   * Maintain a baseline of authorized protocols and disable unnecessary legacy or cleartext services.
 
@@ -122,16 +122,16 @@ The assessment identified **1 Critical**, **3 High**, **4 Medium**, and **1 Low/
 * **Affected Component:** Uncomplicated Firewall (`ufw`)
 * **Risk:** An inactive host firewall (`Status: inactive`) leaves all locally bound services reachable without network-layer ingress filtering.
 * **Evidence (Before & After Remediation):**
-  ![Inactive Firewall](evidence/finding3_firewall.jpg)
-  ![Remediation Verified](evidence/remediation_verified.jpg)
+  ![Inactive Firewall](evidence/finding3_firewall.png)
+  ![Remediation Verified](evidence/remediation_verified.png)
 * **Remediation Executed:** Configured `ufw` with a default-deny incoming policy, explicitly permitted SSH (`22/tcp`), and enabled the firewall persistently on startup.
 
 #### F-07 & F-08: OpenSSH Hardening Defaults & File Permissions (Medium / Low-Med)
 * **Affected Component:** `/etc/ssh/sshd_config`
 * **Risk:** Hardening directives (`PasswordAuthentication`, `PermitRootLogin`) are commented out (defaulting to password authentication enabled), and the configuration file is world-readable (`0644`), aiding local reconnaissance.
 * **Evidence:**
-  ![SSH Audit](evidence/finding2_ssh.jpg)
-  ![File Permissions Audit](evidence/finding4_permissions.jpg)
+  ![SSH Audit](evidence/finding2_ssh.png)
+  ![File Permissions Audit](evidence/finding4_permissions.png)
 * **Recommended Remediation:**
   * Uncomment and set `PermitRootLogin no` and `PasswordAuthentication no` in `/etc/ssh/sshd_config`.
   * Restrict file permissions to root-only: `sudo chmod 600 /etc/ssh/sshd_config`.
